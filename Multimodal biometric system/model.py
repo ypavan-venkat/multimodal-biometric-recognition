@@ -184,24 +184,39 @@ class BiometricCNN(nn.Module):
 # MODEL CREATION HELPER
 # ========================
 
-def create_model(embedding_dim=128, input_channels=3, device='cpu'):
-    """
-    Create and initialize a BiometricCNN model.
-    
-    Args:
-        embedding_dim (int): Dimension of feature embedding (128 or 256)
-        input_channels (int): Number of input channels (3 for RGB, 1 for grayscale)
-        device (str): 'cpu' or 'cuda'
-    
-    Returns:
-        BiometricCNN: Model on specified device
-    """
-    model = BiometricCNN(embedding_dim=embedding_dim, input_channels=input_channels)
-    model = model.to(device)
-    model.eval()  # Set to evaluation mode
-    
-    return model
+import torch
+import torch.nn as nn
+import torchvision.models as models
 
+
+class ResNetFeatureExtractor(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+        # Load pretrained ResNet18
+        self.model = models.resnet18(pretrained=True)
+
+        # Remove classification layer
+        self.model.fc = nn.Identity()
+
+    def forward(self, x):
+        # Handle 1-channel (grayscale) input by converting to 3-channel
+        if x.shape[1] == 1:
+            x = x.repeat(1, 3, 1, 1)
+        
+        x = self.model(x)
+        return torch.nn.functional.normalize(x, p=2, dim=1)
+
+    def extract_features(self, x):
+        with torch.no_grad():
+            return self.forward(x)
+
+
+def create_model(embedding_dim=128, input_channels=3, device='cpu'):
+    model = ResNetFeatureExtractor()
+    model = model.to(device)
+    model.eval()
+    return model
 
 def count_parameters(model):
     """

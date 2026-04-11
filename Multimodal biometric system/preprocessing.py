@@ -116,9 +116,14 @@ class BiometricPreprocessor:
 
     @staticmethod
     def preprocess(image, modality, enhance=True, normalize=True, target_size=(224, 224)):
+        import numpy as np
+        from PIL import Image
+
+        # Resize
         if target_size:
             image = np.array(Image.fromarray(image).resize(target_size))
 
+        # Enhance
         if enhance:
             if modality == 'face':
                 image = BiometricPreprocessor.enhance_face(image, normalize)
@@ -128,6 +133,14 @@ class BiometricPreprocessor:
                 image = BiometricPreprocessor.enhance_finger_vein(image, normalize)
         elif normalize:
             image = BiometricPreprocessor.normalize(image)
+
+        # Convert to 3 channels for compatibility with ResNet
+        if len(image.shape) == 2:
+            # Grayscale (H, W) to 3-channel (H, W, 3)
+            image = np.stack([image]*3, axis=-1)
+        elif len(image.shape) == 3 and image.shape[2] == 1:
+            # Single channel (H, W, 1) to 3-channel (H, W, 3)
+            image = np.concatenate([image]*3, axis=2)
 
         return image
 

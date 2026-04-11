@@ -164,14 +164,8 @@ def main():
     with st.sidebar:
         st.header("Configuration")
         
-        threshold = st.slider(
-            "Authentication Threshold",
-            min_value=0.0,
-            max_value=1.0,
-            value=0.7,
-            step=0.05,
-            help="Similarity score required for successful authentication"
-        )
+        threshold = 0.9
+        st.write("Authentication Threshold: 0.9")
         
         enable_enhancement = st.checkbox(
             "Enable Image Enhancement",
@@ -414,7 +408,8 @@ def main():
                 st.metric("Decision", "MATCH" if is_authenticated else "NO MATCH")
             
             st.subheader("Confidence Visualization")
-            st.progress(similarity_score)
+            clamped_score = max(0.0, min(similarity_score, 1.0))
+            st.progress(clamped_score)
             st.caption(f"Overall similarity: {similarity_score:.2%}")
         
         with detail_tabs[1]:
