@@ -811,9 +811,3 @@ streamlit run app.py
 # 4. Open browser to http://localhost:8501
 # 5. Upload images and authenticate!
 ```
-
----
-
-**Made with ❤️ for secure biometric authentication**
-
-*Last Updated: April 2026*
