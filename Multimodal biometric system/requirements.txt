@@ -1,0 +1,25 @@
+# Deep Learning-Based Multimodal Biometric Recognition System
+# Core Deep Learning Framework
+torch
+torchvision
+
+# Image Processing
+opencv-python
+Pillow
+
+# Numerical Computing & Machine Learning
+numpy
+scikit-learn
+
+# UI Framework
+streamlit
+
+# Additional Utilities
+matplotlib
+scipy
+
+# Optional: Webcam/Real-time Authentication
+# Uncomment these lines if you want to use webcam mode:
+# streamlit-webrtc==0.47.0
+# av==10.0.0
+

@@ -1,0 +1,5 @@
+# Optional dependencies for Webcam/Real-time authentication mode
+# Install with: pip install -r requirements-webcam.txt
+
+streamlit-webrtc==0.47.0
+av==10.0.0
