@@ -771,7 +771,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - **Issues**: Open an issue on GitHub for bugs or problems
 - **Discussions**: Use GitHub Discussions for questions
-- **Email**: [Your contact info]
+- **Email**: ypavanvenkat5555@gmail.com
+  
 
 ---
 
